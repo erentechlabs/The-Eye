@@ -1,0 +1,27 @@
+<Window x:Class="TheEye.Views.WindowPickerOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="#01000000"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        Cursor="Cross"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <Grid Background="#01000000">
+        <Border HorizontalAlignment="Center" VerticalAlignment="Top"
+                Margin="0,34,0,0" Padding="18,11"
+                CornerRadius="12" Background="#E61B1B22"
+                BorderBrush="#40FFFFFF" BorderThickness="1"
+                IsHitTestVisible="False">
+            <StackPanel Orientation="Horizontal">
+                <Ellipse Width="9" Height="9" Fill="{StaticResource AccentBrush}"
+                         Margin="0,0,10,0" VerticalAlignment="Center" />
+                <TextBlock Text="Click the window to analyze  ·  Esc to cancel"
+                           Foreground="{StaticResource TextBrush}" FontSize="14" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,89 @@
+<Window x:Class="TheEye.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TheEye Settings" Width="540" Height="760"
+        MinWidth="480" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#17171D"
+        Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Settings" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Text="Local AI, analysis, and privacy options"
+                           Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Margin="0,26,0,0">
+                <TextBlock Text="AI provider" FontWeight="SemiBold" />
+                <RadioButton x:Name="OllamaRadio" Content="Local Ollama — free and offline"
+                             Margin="0,10,0,0" Foreground="{StaticResource TextBrush}"
+                             Checked="ProviderRadio_Checked" />
+                <RadioButton x:Name="OpenAiRadio" Content="OpenAI API — optional"
+                             Margin="0,8,0,0" Foreground="{StaticResource TextBrush}"
+                             Checked="ProviderRadio_Checked" />
+                <TextBlock x:Name="ProviderHelpText" Foreground="{StaticResource MutedTextBrush}"
+                           Margin="22,7,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Margin="0,22,0,0">
+                <TextBlock Text="Model" FontWeight="SemiBold" />
+                <TextBox x:Name="ModelTextBox" Margin="0,8,0,0" />
+                <TextBlock Text="Recommended local model: qwen3-vl:8b"
+                           Foreground="{StaticResource MutedTextBrush}" Margin="0,6,0,0" />
+            </StackPanel>
+
+            <StackPanel x:Name="ApiKeySection" Grid.Row="3" Margin="0,22,0,0">
+                <TextBlock Text="OpenAI API key" FontWeight="SemiBold" />
+                <PasswordBox x:Name="ApiKeyBox" Margin="0,8,0,0" />
+                <TextBlock x:Name="ApiKeyStatusText" Foreground="{StaticResource MutedTextBrush}"
+                           Margin="0,7,0,0" TextWrapping="Wrap" />
+                <CheckBox x:Name="RemoveApiKeyCheckBox" Content="Remove saved API key"
+                          Margin="0,8,0,0" Foreground="{StaticResource TextBrush}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Margin="0,22,0,0">
+                <TextBlock Text="Analysis shortcut" FontWeight="SemiBold" />
+                <TextBox x:Name="HotkeyTextBox" Margin="0,8,0,0" />
+                <TextBlock Text="Example: Right, F8, or Ctrl+Shift+Space. Active only while TheEye is open."
+                           Foreground="{StaticResource MutedTextBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="5" Margin="0,22,0,0">
+                <TextBlock Text="Analysis mode" FontWeight="SemiBold" />
+                <RadioButton x:Name="ImageAndTextRadio" Content="Analyze image and text"
+                             Margin="0,10,0,0" Foreground="{StaticResource TextBrush}" />
+                <RadioButton x:Name="TextOnlyRadio" Content="Analyze text only"
+                             Margin="0,8,0,0" Foreground="{StaticResource TextBrush}" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="6" Margin="0,22,0,0">
+                <CheckBox x:Name="KeepHistoryCheckBox" Content="Keep responses in local history"
+                          Foreground="{StaticResource TextBrush}" />
+                <TextBlock Text="History stores only the window title, custom question, and response; images and extracted text are never saved."
+                           Foreground="{StaticResource MutedTextBrush}" Margin="22,6,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <TextBlock x:Name="ErrorText" Grid.Row="7" Margin="0,18,0,0"
+                       Foreground="#FF9EA8" TextWrapping="Wrap" Visibility="Collapsed" />
+
+            <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                <Button Content="Cancel" Margin="0,0,8,0" Click="CancelButton_Click" />
+                <Button x:Name="SaveButton" Content="Save" Background="{StaticResource AccentBrush}"
+                        BorderBrush="{StaticResource AccentBrush}" Click="SaveButton_Click" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

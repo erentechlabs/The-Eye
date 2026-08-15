@@ -1,0 +1,53 @@
+<Window x:Class="TheEye.Views.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TheEye History" Width="720" Height="620"
+        MinWidth="520" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#17171D" Foreground="{StaticResource TextBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Local history" FontSize="25" FontWeight="SemiBold" />
+            <TextBlock Text="Images and extracted screen text are never saved to history."
+                       Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <ListBox x:Name="HistoryList" Grid.Row="1" Margin="0,20,0,0"
+                 Background="Transparent" BorderThickness="0"
+                 Foreground="{StaticResource TextBrush}" HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#16FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                            CornerRadius="12" Padding="14" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="{Binding WindowTitle}" FontWeight="SemiBold" FontSize="15"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding CreatedAt, StringFormat={}{0:yyyy-MM-dd HH:mm}}"
+                                       Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,3,0,0" />
+                            <TextBlock Text="{Binding Question, StringFormat=Question: {0}}"
+                                       Foreground="#D9CEFF" Margin="0,10,0,0" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Answer}" Margin="0,10,0,0" TextWrapping="Wrap"
+                                       MaxHeight="150" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <TextBlock x:Name="EmptyText" Text="No responses have been saved yet."
+                       Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Copy Selected" Margin="0,0,8,0" Click="CopyButton_Click" />
+                <Button Content="Clear History" Click="ClearButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
